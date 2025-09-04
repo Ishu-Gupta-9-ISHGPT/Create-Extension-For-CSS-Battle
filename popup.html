@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSSBattle → GitHub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 16px;
+            width: 280px;
+            background: #f9fafb;
+            color: #111;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        body.dark {
+            background: #1e293b;
+            color: #f1f5f9;
+        }
+
+        h1 {
+            font-size: 18px;
+            margin: 0 0 12px;
+            text-align: center;
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px 14px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: background 0.2s;
+        }
+
+        .btn:hover {
+            background: #1e40af;
+        }
+
+        .toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .status {
+            margin-top: 16px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            text-align: center;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+
+        body.dark .status {
+            background: #334155;
+            color: #f1f5f9;
+        }
+    </style>
+
+</head>
+
+<body>
+    <h1>⚡ CSSBattle Committer</h1>
+
+    <!-- GitHub login -->
+    <button id="login" class="btn">🔑 Login with GitHub</button>
+
+    <!-- Dark mode toggle -->
+    <!-- <div class="toggle">
+        <label for="darkMode">🌙 Dark Mode</label>
+        <input type="checkbox" id="darkMode">
+    </div> -->
+
+    <!-- Commit status -->
+    <div id="status" class="status">
+        Not logged in
+    </div>
+
+    <script src="popup.js"></script>
+    <!-- <script src="https://unpkg.com/prettier@3.0.0/standalone.js"></script>
+    <script src="https://unpkg.com/prettier@3.0.0/parser-html.js"></script> -->
+
+</body>
+
+</html>
