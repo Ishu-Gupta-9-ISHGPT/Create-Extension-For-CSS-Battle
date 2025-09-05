@@ -4,6 +4,39 @@
 
 console.log("✅ Content script loaded");
 
+// Format code helper
+function formatCode(code) {
+  try {
+    // Convert single-line CSS into readable format
+    let formatted = code;
+
+    // Add newlines after closing tags
+    formatted = formatted.replace(/>/g, ">\n");
+
+    // Add newlines before style tag
+    formatted = formatted.replace(/<style/g, "\n<style");
+
+    // Format CSS properties
+    if (formatted.includes("<style>")) {
+      const [html, css] = formatted.split("<style>");
+      const formattedCss = css
+        .replace(/}/g, "}\n") // Add newline after closing brace
+        .replace(/{/g, " {\n  ") // Add newline and indent after opening brace
+        .replace(/;/g, ";\n  ") // Add newline and indent after each property
+        .replace(/\s+}/g, "\n}") // Clean up spaces before closing brace
+        .replace(/\n\s*\n/g, "\n") // Remove extra empty lines
+        .trim();
+
+      formatted = `${html}<style>\n  ${formattedCss}\n</style>`;
+    }
+
+    return formatted;
+  } catch (err) {
+    console.warn("⚠️ Formatting failed, using original code:", err);
+    return code;
+  }
+}
+
 // Toast helper
 function showToast(message, success = true) {
   const toastContainerId = "cssbattle-toast-container";
@@ -65,6 +98,9 @@ function attachSubmitListener() {
     const code = editor ? editor.innerText.trim() : "";
     if (!code) return showToast("❌ Could not read code", false);
 
+    // Format the code
+    const formattedCode = formatCode(code);
+
     const folder = getBattleFolder();
     const filename = `${folder}/battle-${Date.now()}.html`;
 
@@ -74,7 +110,7 @@ function attachSubmitListener() {
         type: "COMMIT_CODE",
         payload: {
           filename,
-          content: code,
+          content: formattedCode,
         },
       },
       (response) => {
