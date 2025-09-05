@@ -1,11 +1,12 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 
 const app = express();
 app.use(express.json()); // <---- without this req.body is undefined
 
-const CLIENT_ID = "Ov23liHMXYuY9HJPLAuO"; // your real one
-const CLIENT_SECRET = "ff3f25122f308de957302560e8b51c23d2eeae5b"; // your real one
+const CLIENT_ID = process.env.CLIENT_ID; // your real one
+const CLIENT_SECRET = process.env.CLIENT_SECRET; // your real one
 
 app.post("/auth/github", async (req, res) => {
   const { code } = req.body;

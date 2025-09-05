@@ -9,7 +9,8 @@
         "activeTab"
     ],
     "host_permissions": [
-        "http://localhost:4000/*"
+        "http://localhost:4000/*",
+        "https://api.github.com/*"
     ],
     "oauth2": {
         "client_id": "Ov23liHMXYuY9HJPLAuO",
@@ -30,7 +31,8 @@
             ],
             "js": [
                 "content.js"
-            ]
+            ],
+            "run_at": "document_idle"
         }
     ]
 }

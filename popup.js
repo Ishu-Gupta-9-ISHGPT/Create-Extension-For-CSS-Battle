@@ -1,39 +1,46 @@
 document.addEventListener("DOMContentLoaded", () => {
   const loginBtn = document.getElementById("login");
-  const darkModeToggle = document.getElementById("darkMode");
   const statusBox = document.getElementById("status");
+  const darkModeToggle = document.getElementById("darkMode"); // Make sure your HTML has this checkbox
 
   // -------------------------------
-  // 🔑 GitHub Login
+  // 🔑 Update UI based on stored GitHub token
   // -------------------------------
-  const handleLogin = () => {
+  chrome.storage.sync.get("githubToken", ({ githubToken }) => {
+    if (githubToken) {
+      statusBox.textContent = "✅ Logged in with GitHub!";
+      statusBox.style.background = "#bbf7d0";
+      statusBox.style.color = "#166534";
+      loginBtn.disabled = true;
+    }
+  });
+
+  // -------------------------------
+  // 🔑 GitHub login handler
+  // -------------------------------
+  loginBtn.addEventListener("click", () => {
     chrome.runtime.sendMessage({ type: "LOGIN_GITHUB" }, (response) => {
       if (chrome.runtime.lastError) {
-        console.warn("Runtime error:", chrome.runtime.lastError.message);
-        statusBox.textContent = "⚠️ Something went wrong. Try again.";
+        statusBox.textContent = "⚠️ Something went wrong.";
         statusBox.style.background = "#fef3c7";
         statusBox.style.color = "#78350f";
         return;
       }
-
       if (response?.success) {
         statusBox.textContent = "✅ Logged in with GitHub!";
         statusBox.style.background = "#bbf7d0";
         statusBox.style.color = "#166534";
+        loginBtn.disabled = true;
       } else {
-        statusBox.textContent = "❌ Login failed. Try again.";
+        statusBox.textContent = "❌ Login failed.";
         statusBox.style.background = "#fecaca";
         statusBox.style.color = "#7f1d1d";
       }
     });
-  };
-
-  if (loginBtn) {
-    loginBtn.addEventListener("click", handleLogin);
-  }
+  });
 
   // -------------------------------
-  // 🌙 Dark Mode Toggle
+  // 🌙 Dark Mode
   // -------------------------------
   const applyDarkMode = (enabled) => {
     document.body.classList.toggle("dark", enabled);
@@ -41,9 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   // Load saved preference
-  chrome.storage.sync.get("darkMode", (data) => {
-    applyDarkMode(data.darkMode);
-  });
+  chrome.storage.sync.get("darkMode", (data) => applyDarkMode(data.darkMode));
 
   // Listen for toggle changes
   if (darkModeToggle) {
