@@ -214,34 +214,6 @@ Access via popup menu:
 - Ensure repository branch exists
 
 
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how you can help:
-
-### Ways to Contribute
-- 🐛 **Bug Reports**: Report issues on GitHub
-- ✨ **Feature Requests**: Suggest new features
-- 💻 **Code Contributions**: Submit pull requests
-- 📚 **Documentation**: Improve docs and README
-- 🎨 **UI/UX**: Enhance the popup interface
-
-### Development Setup
-
-1. **Fork the repository**
-2. **Create feature branch**
-   ```bash
-   git checkout -b feature/awesome-feature
-   ```
-3. **Make changes and test**
-4. **Submit pull request**
-
-### Code Style
-- Use ESLint configuration provided
-- Follow existing code patterns
-- Add comments for complex logic
-- Test thoroughly before submitting
 
 ---
 
